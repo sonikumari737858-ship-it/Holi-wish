@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shubh Holi Wishes</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#ff0080,#ff8c00,#40e0d0);
+    text-align:center;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* 🎨 Flying Colors Canvas */
+#colorCanvas{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:-1;
+}
+
+.container{
+    padding:20px;
+}
+
+.card{
+    background:#7b0000cc;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+img{
+    width:100%;
+    max-width:400px;
+    border-radius:15px;
+}
+
+h1{
+    font-size:32px;
+    margin:15px 0;
+}
+
+#senderName{
+    font-size:22px;
+    margin:10px 0;
+    color:#00ffcc;
+    font-weight:bold;
+}
+
+input{
+    padding:12px;
+    width:80%;
+    border-radius:10px;
+    border:none;
+    font-size:16px;
+    margin-top:15px;
+}
+
+button{
+    padding:12px 20px;
+    margin-top:15px;
+    border:none;
+    border-radius:30px;
+    background:#25D366;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="colorCanvas"></canvas>
+
+<div class="container">
+<div class="card">
+
+<img src="holi.jpg" alt="Happy Holi">
+
+<h1>🌸 शुभ होली 🌸</h1>
+
+<div id="senderName"></div>
+
+<input type="text" id="nameInput" placeholder="अपना नाम लिखें">
+<br>
+<button onclick="shareOnWhatsApp()">WhatsApp पर शेयर करें</button>
+
+</div>
+</div>
+
+<script>
+
+// 🔥 Flying Colors Animation
+const canvas = document.getElementById("colorCanvas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+function createParticle(){
+    const colors = ["#ff0000","#ffff00","#00ff00","#00ffff","#ff00ff","#ff8800"];
+    return {
+        x: Math.random() * canvas.width,
+        y: canvas.height,
+        size: Math.random() * 10 + 5,
+        speedY: Math.random() * 3 + 2,
+        color: colors[Math.floor(Math.random()*colors.length)],
+        alpha: 1
+    };
+}
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    if(particles.length < 100){
+        particles.push(createParticle());
+    }
+
+    particles.forEach((p,i)=>{
+        p.y -= p.speedY;
+        p.alpha -= 0.01;
+
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+        ctx.fill();
+
+        if(p.alpha <=0){
+            particles.splice(i,1);
+        }
+    });
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+
+// 📱 Resize Fix
+window.addEventListener("resize",()=>{
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+
+// Name from URL
+function getNameFromURL(){
+    const params = new URLSearchParams(window.location.search);
+    return params.get("name");
+}
+
+const nameFromURL = getNameFromURL();
+
+if(nameFromURL){
+    document.getElementById("senderName").innerHTML =
+    "🎉 " + nameFromURL + " की तरफ से आपको होली की शुभकामनाएं!";
+}
+
+function shareOnWhatsApp(){
+    const name = document.getElementById("nameInput").value;
+
+    if(name==""){
+        alert("पहले अपना नाम लिखें");
+        return;
+    }
+
+    const pageURL = window.location.origin + window.location.pathname + "?name=" + encodeURIComponent(name);
+
+    const message = "🌸 " + name + " की तरफ से आपको होली की शुभकामनाएं! 🌸\n\n" + pageURL;
+
+    const whatsappURL = "https://wa.me/?text=" + encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+}
+
+</script>
+
+</body>
+</html>
+    <script>
+  atOptions = {
+    'key' : '582d31e14f04377bf0e09e18de1c122a',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };<script>
+  atOptions = {
+    'key' : '582d31e14f04377bf0e09e18de1c122a',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/582d31e14f04377bf0e09e18de1c122a/invoke.js"></script>
+</script>
+<script src="https://www.highperformanceformat.com/582d31e14f04377bf0e09e18de1c122a/invoke.js"></script>
